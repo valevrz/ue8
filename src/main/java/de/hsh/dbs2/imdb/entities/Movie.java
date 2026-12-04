@@ -12,7 +12,9 @@ import java.util.Set;
 public class Movie {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @SequenceGenerator(allocationSize = 1)
+    @Column(name = "movieid")
     private int movieID;
 
     @Column(nullable = false)
@@ -24,9 +26,9 @@ public class Movie {
 
     @ManyToMany
     @JoinTable(
-            name = "hasGenre",
-            joinColumns = @JoinColumn(name = "movieID"),
-            inverseJoinColumns = @JoinColumn(name = "genreID")
+            name = "MovieGenre",
+            joinColumns = @JoinColumn(name = "movieid"),
+            inverseJoinColumns = @JoinColumn(name = "genreid")
     )
     private Set<Genre> genres = new HashSet<>();
 

@@ -10,7 +10,9 @@ import java.util.Set;
 public class Genre {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @SequenceGenerator(allocationSize = 1)
+    @Column(name = "genreid")
     private int genreID;
 
     @Column(nullable = false, unique = true)

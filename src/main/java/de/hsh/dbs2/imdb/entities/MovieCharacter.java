@@ -7,28 +7,30 @@ import jakarta.persistence.*;
 public class MovieCharacter {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @SequenceGenerator(allocationSize = 1)
+    @Column(name = "movcharid")
     private int movCharID;
 
-    @Column(name = "character_name")
     private String character;
 
     private String alias;
 
-    private int position;
+    @Column(name = "pos")
+    private Integer position;
 
     @ManyToOne
     @JoinColumn(name = "movieID", nullable = false)
     private Movie movie;
 
     @ManyToOne
-    @JoinColumn(name = "personID", nullable = false)
+    @JoinColumn(name = "playerid", nullable = false)
     private Person person;
 
     public MovieCharacter() {
     }
 
-    public MovieCharacter(String character, String alias, int position, Movie movie, Person person) {
+    public MovieCharacter(String character, String alias, Integer position, Movie movie, Person person) {
         this.character = character;
         this.alias = alias;
         this.position = position;
@@ -60,11 +62,11 @@ public class MovieCharacter {
         this.alias = alias;
     }
 
-    public int getPosition() {
+    public Integer getPosition() {
         return position;
     }
 
-    public void setPosition(int position) {
+    public void setPosition(Integer position) {
         this.position = position;
     }
 

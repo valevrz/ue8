@@ -2,7 +2,10 @@
 -- To explicitly remove this application's objects first, use reset.sql separately.
 BEGIN;
 
-CREATE SEQUENCE dbs2_sequence AS integer;
+CREATE SEQUENCE movie_seq AS integer;
+CREATE SEQUENCE genre_seq AS integer;
+CREATE SEQUENCE person_seq AS integer;
+CREATE SEQUENCE movchar_seq AS integer;
 
 CREATE TABLE Genre (
     genreid integer PRIMARY KEY,

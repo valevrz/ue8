@@ -1,10 +1,9 @@
 package de.hsh.dbs2.imdb.logic;
 
-import de.hsh.dbs2.imdb.persistence.Genre;
-import de.hsh.dbs2.imdb.util.DBConnection;
+import de.hsh.dbs2.imdb.util.EMFSingleton;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityTransaction;
 
-import java.sql.Connection;
-import java.util.ArrayList;
 import java.util.List;
 
 public class GenreManager {
@@ -15,28 +14,23 @@ public class GenreManager {
 	 * @return Alle Genre-Namen als String-Liste
 	 * @throws Exception error describing e.g. the database problem
 	 */
-	public List<String> getGenres() throws Exception {
-		Connection connection = DBConnection.getConnection();
-		try {
-			List<String> genres = new ArrayList<>();
-			for (Genre genre : Genre.findAll()) {
-				genres.add(genre.getGenre());
-			}
-			connection.commit();
-			return genres;
-		} catch (Exception | Error failure) {
-			try {
-				if (connection != null) {
-					connection.rollback();
-				}
-			} catch (Exception | Error rollbackFailure) {
-				if (failure != rollbackFailure) {
-					failure.addSuppressed(rollbackFailure);
-				}
-			}
-			throw failure;
-		}
-	}
-
-
+    public List<String> getGenres() throws Exception {
+        EntityManager em = EMFSingleton.getEntityManagerFactory().createEntityManager();
+        EntityTransaction tx = em.getTransaction();
+        try {
+            tx.begin();
+            List<String> genres = em.createQuery(
+                            "SELECT g.genre FROM Genre g ORDER BY g.genre ASC", String.class)
+                    .getResultList();
+            tx.commit();
+            return genres;
+        } catch (Exception | Error failure) {
+            if (tx != null && tx.isActive()) {
+                tx.rollback();
+            }
+            throw failure;
+        } finally {
+            em.close();
+        }
+    }
 }

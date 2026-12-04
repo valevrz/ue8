@@ -1,47 +1,47 @@
 BEGIN;
 
 INSERT INTO Genre (genreid, genre)
-SELECT nextval('dbs2_sequence'), 'Science Fiction'
+SELECT nextval('genre_seq'), 'Science Fiction'
 WHERE NOT EXISTS (SELECT 1 FROM Genre WHERE genre = 'Science Fiction');
 
 INSERT INTO Genre (genreid, genre)
-SELECT nextval('dbs2_sequence'), 'Mystery'
+SELECT nextval('genre_seq'), 'Mystery'
 WHERE NOT EXISTS (SELECT 1 FROM Genre WHERE genre = 'Mystery');
 
 INSERT INTO Genre (genreid, genre)
-SELECT nextval('dbs2_sequence'), 'Fantasy'
+SELECT nextval('genre_seq'), 'Fantasy'
 WHERE NOT EXISTS (SELECT 1 FROM Genre WHERE genre = 'Fantasy');
 
 INSERT INTO Genre (genreid, genre)
-SELECT nextval('dbs2_sequence'), 'Comedy'
+SELECT nextval('genre_seq'), 'Comedy'
 WHERE NOT EXISTS (SELECT 1 FROM Genre WHERE genre = 'Comedy');
 
 INSERT INTO Genre (genreid, genre)
-SELECT nextval('dbs2_sequence'), 'Drama'
+SELECT nextval('genre_seq'), 'Drama'
 WHERE NOT EXISTS (SELECT 1 FROM Genre WHERE genre = 'Drama');
 
 INSERT INTO Person (personid, name)
-SELECT nextval('dbs2_sequence'), 'Lena Hart'
+SELECT nextval('person_seq'), 'Lena Hart'
 WHERE NOT EXISTS (SELECT 1 FROM Person WHERE name = 'Lena Hart');
 
 INSERT INTO Person (personid, name)
-SELECT nextval('dbs2_sequence'), 'Marcus Grey'
+SELECT nextval('person_seq'), 'Marcus Grey'
 WHERE NOT EXISTS (SELECT 1 FROM Person WHERE name = 'Marcus Grey');
 
 INSERT INTO Person (personid, name)
-SELECT nextval('dbs2_sequence'), 'Nia Sol'
+SELECT nextval('person_seq'), 'Nia Sol'
 WHERE NOT EXISTS (SELECT 1 FROM Person WHERE name = 'Nia Sol');
 
 INSERT INTO Person (personid, name)
-SELECT nextval('dbs2_sequence'), 'Owen Pike'
+SELECT nextval('person_seq'), 'Owen Pike'
 WHERE NOT EXISTS (SELECT 1 FROM Person WHERE name = 'Owen Pike');
 
 INSERT INTO Person (personid, name)
-SELECT nextval('dbs2_sequence'), 'Zora Venn'
+SELECT nextval('person_seq'), 'Zora Venn'
 WHERE NOT EXISTS (SELECT 1 FROM Person WHERE name = 'Zora Venn');
 
 INSERT INTO Movie (movieid, title, year, type)
-SELECT nextval('dbs2_sequence'), 'Echoes of the Distant Sun', 2041, 'C'
+SELECT nextval('movie_seq'), 'Echoes of the Distant Sun', 2041, 'C'
 WHERE NOT EXISTS (
     SELECT 1
     FROM Movie
@@ -65,7 +65,7 @@ WHERE m.title = 'Echoes of the Distant Sun'
   );
 
 INSERT INTO MovieCharacter (movcharid, movieid, playerid, character, alias, pos)
-SELECT nextval('dbs2_sequence'), m.movieid, p.personid, 'Nova Quinn', 'Star Cartographer', 1
+SELECT nextval('movchar_seq'), m.movieid, p.personid, 'Nova Quinn', 'Star Cartographer', 1
 FROM Movie m
 JOIN Person p ON p.name = 'Lena Hart'
 WHERE m.title = 'Echoes of the Distant Sun'
@@ -82,7 +82,7 @@ WHERE m.title = 'Echoes of the Distant Sun'
   );
 
 INSERT INTO MovieCharacter (movcharid, movieid, playerid, character, alias, pos)
-SELECT nextval('dbs2_sequence'), m.movieid, p.personid, 'Ivo Thorne', NULL, 2
+SELECT nextval('movchar_seq'), m.movieid, p.personid, 'Ivo Thorne', NULL, 2
 FROM Movie m
 JOIN Person p ON p.name = 'Marcus Grey'
 WHERE m.title = 'Echoes of the Distant Sun'
@@ -99,7 +99,7 @@ WHERE m.title = 'Echoes of the Distant Sun'
   );
 
 INSERT INTO Movie (movieid, title, year, type)
-SELECT nextval('dbs2_sequence'), 'Glass Harbor', 2019, 'A'
+SELECT nextval('movie_seq'), 'Glass Harbor', 2019, 'A'
 WHERE NOT EXISTS (
     SELECT 1
     FROM Movie
@@ -123,7 +123,7 @@ WHERE m.title = 'Glass Harbor'
   );
 
 INSERT INTO MovieCharacter (movcharid, movieid, playerid, character, alias, pos)
-SELECT nextval('dbs2_sequence'), m.movieid, p.personid, 'Mira Vale', 'Harbor Ghost', 1
+SELECT nextval('movchar_seq'), m.movieid, p.personid, 'Mira Vale', 'Harbor Ghost', 1
 FROM Movie m
 JOIN Person p ON p.name = 'Nia Sol'
 WHERE m.title = 'Glass Harbor'
@@ -140,7 +140,7 @@ WHERE m.title = 'Glass Harbor'
   );
 
 INSERT INTO MovieCharacter (movcharid, movieid, playerid, character, alias, pos)
-SELECT nextval('dbs2_sequence'), m.movieid, p.personid, 'Dax Rowan', NULL, 2
+SELECT nextval('movchar_seq'), m.movieid, p.personid, 'Dax Rowan', NULL, 2
 FROM Movie m
 JOIN Person p ON p.name = 'Owen Pike'
 WHERE m.title = 'Glass Harbor'
@@ -157,7 +157,7 @@ WHERE m.title = 'Glass Harbor'
   );
 
 INSERT INTO Movie (movieid, title, year, type)
-SELECT nextval('dbs2_sequence'), 'Gilded Thorn', 2023, 'D'
+SELECT nextval('movie_seq'), 'Gilded Thorn', 2023, 'D'
 WHERE NOT EXISTS (
     SELECT 1
     FROM Movie
@@ -181,7 +181,7 @@ WHERE m.title = 'Gilded Thorn'
   );
 
 INSERT INTO MovieCharacter (movcharid, movieid, playerid, character, alias, pos)
-SELECT nextval('dbs2_sequence'), m.movieid, p.personid, 'Aster Fen', 'Thornkeeper', 1
+SELECT nextval('movchar_seq'), m.movieid, p.personid, 'Aster Fen', 'Thornkeeper', 1
 FROM Movie m
 JOIN Person p ON p.name = 'Zora Venn'
 WHERE m.title = 'Gilded Thorn'
@@ -198,7 +198,7 @@ WHERE m.title = 'Gilded Thorn'
   );
 
 INSERT INTO MovieCharacter (movcharid, movieid, playerid, character, alias, pos)
-SELECT nextval('dbs2_sequence'), m.movieid, p.personid, 'Edda Vale', NULL, 2
+SELECT nextval('movchar_seq'), m.movieid, p.personid, 'Edda Vale', NULL, 2
 FROM Movie m
 JOIN Person p ON p.name = 'Lena Hart'
 WHERE m.title = 'Gilded Thorn'
