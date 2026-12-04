@@ -7,8 +7,8 @@ import jakarta.persistence.*;
 public class MovieCharacter {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE)
-    @SequenceGenerator(allocationSize = 1)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "moviecharacter_generator")
+    @SequenceGenerator(name = "moviecharacter_generator", sequenceName = "movchar_seq", allocationSize = 1)
     @Column(name = "movcharid")
     private int movCharID;
 

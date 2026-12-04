@@ -12,8 +12,8 @@ import java.util.Set;
 public class Movie {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE)
-    @SequenceGenerator(allocationSize = 1)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "movie_generator")
+    @SequenceGenerator(name = "movie_generator", sequenceName = "movie_seq", allocationSize = 1)
     @Column(name = "movieid")
     private int movieID;
 
