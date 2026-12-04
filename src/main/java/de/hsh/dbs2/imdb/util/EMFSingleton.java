@@ -3,26 +3,19 @@ package de.hsh.dbs2.imdb.util;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
 
-import java.io.FileInputStream;
-import java.io.InputStream;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Properties;
 
 public class EMFSingleton {
 	
 	private static EntityManagerFactory emf;
 	
 	static {
-		emf = null;
-		try (InputStream input = new FileInputStream("gui.properties")) {
-			Properties props = new Properties();
-			props.load(input);
-
+		try {
 			Map<String, String> overrideProps = new HashMap<>();
-			overrideProps.put("jakarta.persistence.jdbc.url", props.getProperty("db.uri"));
-			overrideProps.put("jakarta.persistence.jdbc.user", props.getProperty("db.username"));
-			overrideProps.put("jakarta.persistence.jdbc.password", props.getProperty("db.password"));
+			overrideProps.put("jakarta.persistence.jdbc.url", Configuration.getDbUri());
+			overrideProps.put("jakarta.persistence.jdbc.user", Configuration.getDbUsername());
+			overrideProps.put("jakarta.persistence.jdbc.password", Configuration.getDbPassword());
 
 			emf = Persistence.createEntityManagerFactory("movie", overrideProps);
 		} catch (Exception e) {
